@@ -80,20 +80,20 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
             <CarouselItem key={memory.id}>
               <div className="p-1">
                 <div className="bg-white p-4 rounded-lg shadow-xl">
-                  <div className="relative aspect-video mb-4 bg-black rounded-md overflow-hidden flex items-center justify-center">
+                  <div className="relative aspect-video mb-4 rounded-md overflow-hidden flex items-center justify-center">
                     {memory.type === 'image' ? (
                       <Image
                         src={memory.url}
                         alt={memory.caption}
                         fill
-                        className="object-contain"
+                        className="object-cover"
                         data-ai-hint={memory.imageHint}
                       />
                     ) : (
                       <video
                         src={memory.url}
                         controls
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-cover"
                       >
                         Your browser does not support the video tag.
                       </video>

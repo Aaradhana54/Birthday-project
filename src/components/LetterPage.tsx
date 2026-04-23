@@ -155,7 +155,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
         {content.map((memory) => (
           <div
             key={`${memory.id}-anim`}
-            className="animated-card w-[200px] sm:w-[260px] aspect-[3/4]"
+            className="animated-card w-[180px] sm:w-[230px] aspect-[3/4]"
           >
             <div className="w-full h-full bg-white p-2 sm:p-3 rounded-lg shadow-2xl">
               {memory.type === 'image' ? (
@@ -164,7 +164,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
                   alt={memory.caption}
                   fill
                   className="object-cover rounded-md"
-                  sizes="260px"
+                  sizes="230px"
                   data-ai-hint={memory.imageHint}
                 />
               ) : (
@@ -187,7 +187,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
           opts={{
             loop: true,
           }}
-          className="w-full max-w-lg mx-auto"
+          className="w-full max-w-md mx-auto"
         >
           <CarouselContent>
             {content.map((memory) => (
@@ -401,7 +401,7 @@ export default function LetterPage({
           <Button asChild variant="ghost">
             <Link
               href={`/letters/${prevLetterSlug}`}
-              className="flex items-center gap-2 text-accent transition-colors"
+              className="flex items-center gap-2 text-accent hover:text-accent transition-colors"
             >
               <ChevronLeft />
               Previous Letter
@@ -415,7 +415,7 @@ export default function LetterPage({
           <Button asChild variant="ghost">
             <Link
               href={`/letters/${nextLetterSlug}`}
-              className="flex items-center gap-2 text-accent transition-colors"
+              className="flex items-center gap-2 text-accent hover:text-accent transition-colors"
             >
               Next Letter
               <ChevronRight />

@@ -147,7 +147,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
 
   return (
     <div ref={container} className="relative min-h-[70vh]">
-      <h1 className="memories-title text-5xl md:text-6xl font-handwriting text-accent mb-12 text-center">
+      <h1 className="memories-title text-5xl md:text-6xl font-handwriting text-accent mb-12 text-center relative z-10">
         Our Memories
       </h1>
 

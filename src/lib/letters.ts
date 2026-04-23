@@ -17,16 +17,16 @@ export const beginningContent = {
 };
 
 export const memoriesContent: Memory[] = [
-  { id: 'mem-2', imageUrl: '/images/mem2.jpeg', caption: 'Our first awkward selfie!', imageHint: 'friends selfie' },
+  { id: 'mem-2', imageUrl: '/images/mem11.jpeg', caption: 'Our first awkward selfie!', imageHint: 'friends selfie' },
   { id: 'mem-11', imageUrl: '/images/mem11.jpeg', caption: 'Kitchen chaos chronicles.', imageHint: 'friends happy' },
-  { id: 'mem-3', imageUrl: '/images/mem3.jpeg', caption: 'Fuelled by coffee and laughter.', imageHint: 'friends studying' },
+  { id: 'mem-3', imageUrl: '/images/mem3.jpeg', caption: 'Enjoying together', imageHint: 'friends enjoying' },
   { id: 'mem-4', imageUrl: '/images/mem4.jpeg', caption: 'Movie marathon champs!', imageHint: 'friends watching movie' },
   { id: 'mem-5', imageUrl: '/images/mem5.jpeg', caption: 'Exploring the city together.', imageHint: 'friends city' },
   { id: 'mem-6', imageUrl: '/images/mem6.jpeg', caption: 'Just being silly.', imageHint: 'friends silly' },
   { id: 'mem-7', imageUrl: '/images/mem7.jpeg', caption: 'Adventures await.', imageHint: 'friends adventure' },
   { id: 'mem-8', imageUrl: '/images/mem8.jpeg', caption: 'Good times.', imageHint: 'friends smiling' },
   { id: 'mem-9', imageUrl: '/images/mem9.jpeg', caption: 'Unforgettable moments.', imageHint: 'friends fun' },
-  { id: 'mem-10', imageUrl: '/images/mem1.jpeg', caption: 'Forever friends.', imageHint: 'friends together' },
+  { id: 'mem-10', imageUrl: '/images/mem2.jpeg', caption: 'Forever friends.', imageHint: 'friends together' },
   { id: 'mem-12', imageUrl: '/images/mem12.jpeg', caption: 'Partners in crime.', imageHint: 'friends together' },
 ];
 

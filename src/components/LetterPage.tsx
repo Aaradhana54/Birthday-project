@@ -12,7 +12,7 @@ import {
 } from '@/lib/types';
 import Image from 'next/image';
 import { Button } from './ui/button';
-import Confetti from './Confetti';
+import Confetti from './confetti';
 
 // Individual Letter Components
 

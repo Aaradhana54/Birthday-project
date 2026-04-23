@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import './Confetti.css';
+import './confetti.css';
 
 const CONFETTI_COUNT = 150;
 

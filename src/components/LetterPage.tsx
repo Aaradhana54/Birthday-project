@@ -106,8 +106,8 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
             opacity: 1,
             x: () =>
               gsap.utils.random(
-                -window.innerWidth * 0.4,
-                window.innerWidth * 0.4
+                -window.innerWidth * 0.3,
+                window.innerWidth * 0.3
               ),
             y: () =>
               gsap.utils.random(
@@ -187,13 +187,13 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
           opts={{
             loop: true,
           }}
-          className="w-full max-w-md mx-auto"
+          className="w-full max-w-sm mx-auto"
         >
           <CarouselContent>
             {content.map((memory) => (
               <CarouselItem key={memory.id} className="memory-item-wrapper">
                 <div className="p-1">
-                  <div className="bg-white p-4 rounded-lg shadow-xl">
+                  <div className="bg-white p-3 rounded-lg shadow-xl">
                     <div className="relative aspect-[3/4] mb-4 rounded-md overflow-hidden">
                       {memory.type === 'image' ? (
                         <Image
@@ -213,7 +213,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
                         </video>
                       )}
                     </div>
-                    <p className="text-center text-lg text-foreground/80 font-sans">
+                    <p className="text-center text-base text-foreground/80 font-sans">
                       {memory.caption}
                     </p>
                   </div>
@@ -401,7 +401,7 @@ export default function LetterPage({
           <Button asChild variant="ghost">
             <Link
               href={`/letters/${prevLetterSlug}`}
-              className="flex items-center gap-2 text-accent hover:text-accent transition-colors"
+              className="flex items-center gap-2 text-accent hover:text-accent/90 transition-colors"
             >
               <ChevronLeft />
               Previous Letter
@@ -415,7 +415,7 @@ export default function LetterPage({
           <Button asChild variant="ghost">
             <Link
               href={`/letters/${nextLetterSlug}`}
-              className="flex items-center gap-2 text-accent hover:text-accent transition-colors"
+              className="flex items-center gap-2 text-accent hover:text-accent/90 transition-colors"
             >
               Next Letter
               <ChevronRight />

@@ -34,16 +34,21 @@ export default function Home() {
       },
     });
 
-    tl.to('.envelope-flap', {
-      duration: 0.7,
-      rotationX: 180,
-      ease: 'power2.inOut',
-    })
+    tl.to('.letter-container', { y: -50, duration: 0.4, ease: 'power2.out' })
+      .to(
+        '.envelope-flap',
+        {
+          duration: 0.7,
+          rotationX: 180,
+          ease: 'power2.inOut',
+        },
+        '-=0.2'
+      )
       .to(
         '.letter',
         {
-          duration: 0.9,
-          y: '-150%',
+          duration: 0.8,
+          y: '-160%',
           ease: 'power3.out',
         },
         '-=0.4'
@@ -52,20 +57,17 @@ export default function Home() {
         '.envelope',
         {
           duration: 0.6,
-          scale: 1.2,
-          ease: 'power2.in',
+          scale: 0.8,
+          opacity: 0,
+          rotationZ: -10,
+          ease: 'power3.in',
         },
-        '+=0.2'
+        '-=0.4'
       )
-      .to('.envelope', {
-        duration: 0.5,
-        opacity: 0,
-        ease: 'power2.in',
-      })
       .to(
         '.page-container > p',
         {
-          duration: 0.5,
+          duration: 0.4,
           opacity: 0,
           ease: 'power2.in',
         },

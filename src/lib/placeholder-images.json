@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-banner",
+      "description": "A cinematic shot of two friends laughing together on a couch at night.",
+      "imageUrl": "https://picsum.photos/seed/101/1920/1080",
+      "imageHint": "friends laughing"
+    },
+    {
+      "id": "first-day",
+      "description": "Two people meeting for the first time, shaking hands.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "first meeting"
+    },
+    {
+      "id": "midnight-talks",
+      "description": "Two friends talking late at night in a cozy room.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "friends talking"
+    },
+    {
+      "id": "laughing-reason",
+      "description": "A candid shot of two people laughing hysterically.",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "people laughing"
+    },
+    {
+      "id": "hard-times",
+      "description": "One person comforting another, showing support.",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "friends support"
+    },
+    {
+      "id": "roommate-life-1",
+      "description": "A messy but happy room with two people in it.",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "messy room"
+    },
+    {
+      "id": "roommate-life-2",
+      "description": "Cooking together in a kitchen.",
+      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageHint": "friends cooking"
+    },
+    {
+      "id": "crazy-memories-1",
+      "description": "Dancing wildly at a party.",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "friends dancing"
+    },
+    {
+      "id": "crazy-memories-2",
+      "description": "Singing karaoke badly but with enthusiasm.",
+      "imageUrl": "https://picsum.photos/seed/109/600/400",
+      "imageHint": "friends singing"
+    },
+    {
+      "id": "future-dreams-1",
+      "description": "Looking at a city skyline at sunset, contemplating the future.",
+      "imageUrl": "https://picsum.photos/seed/110/600/400",
+      "imageHint": "city sunset"
+    },
+    {
+      "id": "future-dreams-2",
+      "description": "Two people drawing plans on a whiteboard.",
+      "imageUrl": "https://picsum.photos/seed/111/600/400",
+      "imageHint": "planning future"
+    },
+    {
+      "id": "bond-image",
+      "description": "A heartfelt image of two friends hugging.",
+      "imageUrl": "https://picsum.photos/seed/112/800/600",
+      "imageHint": "friends hugging"
+    }
+  ]
 }

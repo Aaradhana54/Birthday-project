@@ -1,8 +1,9 @@
 export type Memory = {
   id: string;
-  imageUrl: string;
+  type: 'image' | 'video';
+  url: string;
   caption: string;
-  imageHint: string;
+  imageHint?: string;
 };
 
 export type OpenWhenCard = {

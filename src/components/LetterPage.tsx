@@ -73,21 +73,31 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
         opts={{
           loop: true,
         }}
-        className="w-full max-w-md mx-auto"
+        className="w-full max-w-sm mx-auto"
       >
         <CarouselContent>
           {content.map((memory) => (
             <CarouselItem key={memory.id}>
               <div className="p-1">
                 <div className="bg-white p-4 rounded-lg shadow-xl">
-                  <div className="relative aspect-[3/4] mb-4">
-                    <Image
-                      src={memory.imageUrl}
-                      alt={memory.caption}
-                      fill
-                      className="object-cover rounded-md"
-                      data-ai-hint={memory.imageHint}
-                    />
+                  <div className="relative aspect-video mb-4 bg-black rounded-md overflow-hidden flex items-center justify-center">
+                    {memory.type === 'image' ? (
+                      <Image
+                        src={memory.url}
+                        alt={memory.caption}
+                        fill
+                        className="object-contain"
+                        data-ai-hint={memory.imageHint}
+                      />
+                    ) : (
+                      <video
+                        src={memory.url}
+                        controls
+                        className="w-full h-full object-contain"
+                      >
+                        Your browser does not support the video tag.
+                      </video>
+                    )}
                   </div>
                   <p className="text-center text-lg text-foreground/80 font-sans">
                     {memory.caption}

@@ -27,6 +27,8 @@ export const memoriesContent: Memory[] = [
   { id: 'mem-8', imageUrl: '/images/mem8.jpeg', caption: 'Good times.', imageHint: 'friends smiling' },
   { id: 'mem-9', imageUrl: '/images/mem9.jpeg', caption: 'Unforgettable moments.', imageHint: 'friends fun' },
   { id: 'mem-10', imageUrl: '/images/mem10.jpeg', caption: 'Forever friends.', imageHint: 'friends together' },
+  { id: 'mem-11', imageUrl: '/images/mem11.jpeg', caption: 'Another great day.', imageHint: 'friends happy' },
+  { id: 'mem-12', imageUrl: '/images/mem12.jpeg', caption: 'Partners in crime.', imageHint: 'friends together' },
 ];
 
 export const meaningContent = {

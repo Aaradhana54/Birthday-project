@@ -58,7 +58,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
   return (
     <div ref={container}>
       <h1 className="text-5xl md:text-6xl font-handwriting text-accent mb-12 text-center">Our Memories</h1>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-8">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
         {content.map((memory, index) => (
           <div key={memory.id} className="memory-card bg-white p-2 md:p-3 rounded-md shadow-lg transform hover:scale-105 transition-transform duration-300">
             <div className="relative aspect-[3/4] mb-2">

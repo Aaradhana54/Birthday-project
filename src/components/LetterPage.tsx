@@ -137,14 +137,14 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
         opts={{
           loop: true,
         }}
-        className="w-full max-w-sm mx-auto"
+        className="w-full max-w-md mx-auto"
       >
         <CarouselContent>
           {content.map((memory) => (
             <CarouselItem key={memory.id}>
               <div className="p-1 memory-item-wrapper">
                 <div className="bg-white p-4 rounded-lg shadow-xl">
-                  <div className="relative aspect-video mb-4 rounded-md overflow-hidden flex items-center justify-center">
+                  <div className="relative aspect-[3/4] mb-4 rounded-md overflow-hidden">
                     {memory.type === 'image' ? (
                       <Image
                         src={memory.url}

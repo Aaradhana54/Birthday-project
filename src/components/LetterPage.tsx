@@ -15,6 +15,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from './ui/carousel';
 
 // Individual Letter Components
@@ -53,10 +54,47 @@ function BeginningLetter({ content }: { content: any }) {
 function MemoriesLetter({ content }: { content: Memory[] }) {
   const container = useRef<HTMLDivElement>(null);
   const [isClient, setIsClient] = useState(false);
+  const [api, setApi] = useState<CarouselApi>();
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    videoRefs.current = videoRefs.current.slice(0, content.length);
+  }, [content]);
+
+  useEffect(() => {
+    if (!api || !isClient) {
+      return;
+    }
+
+    const onSelect = () => {
+      const selectedIndex = api.selectedScrollSnap();
+      videoRefs.current.forEach((video, index) => {
+        if (video) {
+          if (index === selectedIndex) {
+            video.play().catch((e) => console.error('Autoplay was prevented:', e));
+          } else {
+            video.pause();
+          }
+        }
+      });
+    };
+
+    onSelect(); // Call on init
+    api.on('select', onSelect);
+    api.on('reInit', onSelect);
+
+    return () => {
+      if (api) {
+        api.off('select', onSelect);
+        api.off('reInit', onSelect);
+      }
+    };
+  }, [api, isClient, content]);
+
 
   useGSAP(
     () => {
@@ -106,13 +144,13 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
             opacity: 1,
             x: () =>
               gsap.utils.random(
-                -window.innerWidth * 0.3,
-                window.innerWidth * 0.3
+                -window.innerWidth * 0.2,
+                window.innerWidth * 0.2
               ),
             y: () =>
               gsap.utils.random(
-                -window.innerHeight * 0.25,
-                window.innerHeight * 0.25
+                -window.innerHeight * 0.2,
+                window.innerHeight * 0.2
               ),
             rotation: () => gsap.utils.random(-30, 30),
             duration: 1,
@@ -155,7 +193,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
         {content.map((memory) => (
           <div
             key={`${memory.id}-anim`}
-            className="animated-card w-[180px] sm:w-[230px] aspect-[3/4]"
+            className="animated-card w-[180px] sm:w-[200px] aspect-[3/4]"
           >
             <div className="w-full h-full bg-white p-2 sm:p-3 rounded-lg shadow-2xl">
               {memory.type === 'image' ? (
@@ -184,13 +222,14 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
 
       <div className="carousel-wrapper" style={{ visibility: 'hidden' }}>
         <Carousel
+          setApi={setApi}
           opts={{
             loop: true,
           }}
-          className="w-full max-w-sm mx-auto"
+          className="w-full max-w-xs sm:max-w-sm mx-auto"
         >
           <CarouselContent>
-            {content.map((memory) => (
+            {content.map((memory, index) => (
               <CarouselItem key={memory.id} className="memory-item-wrapper">
                 <div className="p-1">
                   <div className="bg-white p-3 rounded-lg shadow-xl">
@@ -205,8 +244,11 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
                         />
                       ) : (
                         <video
+                          ref={(el) => (videoRefs.current[index] = el)}
                           src={memory.url}
-                          controls
+                          muted
+                          loop
+                          playsInline
                           className="w-full h-full object-cover"
                         >
                           Your browser does not support the video tag.
@@ -293,7 +335,7 @@ function OpenWhenLetter({ content }: { content: OpenWhenCard[] }) {
                 </h3>
               </div>
               {/* Back of card */}
-              <div className="absolute w-full h-full backface-hidden bg-primary rounded-lg shadow-lg flex items-center justify-center p-6 transform rotate-y-180 text-center">
+              <div className="absolute w-full h-full backface-hidden bg-primary/80 rounded-lg shadow-lg flex items-center justify-center p-6 transform rotate-y-180 text-center">
                 <p className="text-primary-foreground text-lg">
                   {card.message}
                 </p>

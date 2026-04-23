@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -52,21 +52,85 @@ function BeginningLetter({ content }: { content: any }) {
 
 function MemoriesLetter({ content }: { content: Memory[] }) {
   const container = useRef(null);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    // This ensures Math.random() is only called on the client
+    setIsClient(true);
+  }, []);
+
   useGSAP(
     () => {
-      gsap.from(container.current, {
+      // Don't run animation on server or before client-side hydration
+      if (!isClient) return;
+
+      const memoryItems = gsap.utils.toArray('.memory-item-wrapper');
+      const navButtons = gsap.utils.toArray('.carousel-nav');
+      const memoriesTitle = '.memories-title';
+
+      // Hide everything initially to prevent FOUC (Flash of Unstyled Content)
+      gsap.set(container.current, { opacity: 1, visibility: 'hidden' });
+      gsap.set(memoryItems, { visibility: 'hidden' });
+      gsap.set(navButtons, { opacity: 0 });
+
+      // Master timeline
+      const masterTl = gsap.timeline({
+        delay: 0.3,
+        onStart: () => {
+          gsap.set(container.current, { visibility: 'visible' });
+        },
+      });
+
+      masterTl.from(memoriesTitle, {
         opacity: 0,
-        y: 20,
+        y: -30,
         duration: 0.8,
         ease: 'power3.out',
       });
+
+      // For each item, create a fly-in animation
+      memoryItems.forEach((item, index) => {
+        // Set initial state (randomly scattered)
+        gsap.set(item, {
+          visibility: 'visible',
+          x: gsap.utils.random(
+            -window.innerWidth / 2.5,
+            window.innerWidth / 2.5
+          ),
+          y: gsap.utils.random(
+            -window.innerHeight / 2.5,
+            window.innerHeight / 2.5
+          ),
+          rotation: gsap.utils.random(-60, 60),
+          scale: 1.5,
+          opacity: 0,
+        });
+
+        // Add to timeline
+        masterTl.to(
+          item,
+          {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 1,
+            ease: 'power3.out',
+          },
+          0.5 + index * 0.08 // Stagger the start time
+        );
+      });
+
+      // Fade in the navigation buttons after the items are in place
+      masterTl.to(navButtons, { opacity: 1, duration: 0.5 }, '-=0.5');
     },
-    { scope: container }
+    { scope: container, dependencies: [isClient] }
   );
 
   return (
     <div ref={container}>
-      <h1 className="text-5xl md:text-6xl font-handwriting text-accent mb-12 text-center">
+      <h1 className="memories-title text-5xl md:text-6xl font-handwriting text-accent mb-12 text-center">
         Our Memories
       </h1>
       <Carousel
@@ -78,7 +142,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
         <CarouselContent>
           {content.map((memory) => (
             <CarouselItem key={memory.id}>
-              <div className="p-1">
+              <div className="p-1 memory-item-wrapper">
                 <div className="bg-white p-4 rounded-lg shadow-xl">
                   <div className="relative aspect-video mb-4 rounded-md overflow-hidden flex items-center justify-center">
                     {memory.type === 'image' ? (
@@ -107,8 +171,8 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="ml-[-50px] md:ml-[-80px]" />
-        <CarouselNext className="mr-[-50px] md:mr-[-80px]" />
+        <CarouselPrevious className="ml-[-50px] md:ml-[-80px] carousel-nav" />
+        <CarouselNext className="mr-[-50px] md:mr-[-80px] carousel-nav" />
       </Carousel>
     </div>
   );

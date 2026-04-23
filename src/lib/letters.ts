@@ -17,12 +17,12 @@ export const beginningContent = {
 };
 
 export const memoriesContent: Memory[] = [
-  { id: 'mem-1', imageUrl: 'https://picsum.photos/seed/mem1/600/400', caption: 'Our first awkward selfie!', imageHint: 'friends selfie' },
-  { id: 'mem-2', imageUrl: 'https://picsum.photos/seed/mem2/400/600', caption: 'That time we tried to cook and almost burned the kitchen down.', imageHint: 'friends cooking' },
-  { id: 'mem-3', imageUrl: 'https://picsum.photos/seed/mem3/600/400', caption: 'Late night study sessions fueled by coffee and desperation.', imageHint: 'friends studying' },
-  { id: 'mem-4', imageUrl: 'https://picsum.photos/seed/mem4/600/400', caption: 'Spontaneous road trip!', imageHint: 'friends roadtrip' },
-  { id: 'mem-5', imageUrl: 'https://picsum.photos/seed/mem5/400/600', caption: 'Celebrating the small wins.', imageHint: 'friends celebrating' },
-  { id: 'mem-6', imageUrl: 'https://picsum.photos/seed/mem6/600/400', caption: 'Just being silly together.', imageHint: 'friends silly' },
+  { id: 'mem-1', imageUrl: '/images/mem-1.jpg', caption: 'Our first awkward selfie!', imageHint: 'friends selfie' },
+  { id: 'mem-2', imageUrl: '/images/mem-2.jpg', caption: 'That time we tried to cook and almost burned the kitchen down.', imageHint: 'friends cooking' },
+  { id: 'mem-3', imageUrl: '/images/mem-3.jpg', caption: 'Late night study sessions fueled by coffee and desperation.', imageHint: 'friends studying' },
+  { id: 'mem-4', imageUrl: '/images/mem-4.jpg', caption: 'Spontaneous road trip!', imageHint: 'friends roadtrip' },
+  { id: 'mem-5', imageUrl: '/images/mem-5.jpg', caption: 'Celebrating the small wins.', imageHint: 'friends celebrating' },
+  { id: 'mem-6', imageUrl: '/images/mem-6.jpg', caption: 'Just being silly together.', imageHint: 'friends silly' },
 ];
 
 export const meaningContent = {

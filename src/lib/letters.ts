@@ -17,8 +17,8 @@ export const beginningContent = {
 };
 
 export const memoriesContent: Memory[] = [
-  { id: 'mem-1', imageUrl: '/images/mem1.jpeg', caption: 'Our first awkward selfie!', imageHint: 'friends selfie' },
-  { id: 'mem-2', imageUrl: '/images/mem2.jpeg', caption: 'That time we tried to cook and almost burned the kitchen down.', imageHint: 'friends cooking' },
+  { id: 'mem-1', imageUrl: '/images/mem1.jpg', caption: 'Our first awkward selfie!', imageHint: 'friends selfie' },
+  { id: 'mem-2', imageUrl: '/images/mem2.jpg', caption: 'That time we tried to cook and almost burned the kitchen down.', imageHint: 'friends cooking' },
 ];
 
 export const meaningContent = {

@@ -187,7 +187,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
           opts={{
             loop: true,
           }}
-          className="w-full max-w-sm mx-auto"
+          className="w-full max-w-lg mx-auto"
         >
           <CarouselContent>
             {content.map((memory) => (
@@ -401,7 +401,7 @@ export default function LetterPage({
           <Button asChild variant="ghost">
             <Link
               href={`/letters/${prevLetterSlug}`}
-              className="flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
+              className="flex items-center gap-2 text-accent transition-colors"
             >
               <ChevronLeft />
               Previous Letter
@@ -415,7 +415,7 @@ export default function LetterPage({
           <Button asChild variant="ghost">
             <Link
               href={`/letters/${nextLetterSlug}`}
-              className="flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
+              className="flex items-center gap-2 text-accent transition-colors"
             >
               Next Letter
               <ChevronRight />
@@ -425,7 +425,7 @@ export default function LetterPage({
           <Button asChild variant="ghost" disabled>
             <Link
               href={`/`}
-              className="flex items-center gap-2 text-accent hover:text-accent/80 transition-colors"
+              className="flex items-center gap-2 text-accent transition-colors"
             >
               Back to start
               <ChevronRight />
@@ -437,7 +437,7 @@ export default function LetterPage({
       <div className="text-center mt-12 text-muted-foreground/70">
         <p>Happy Birthday Chetna ❤️</p>
         <p className="text-sm">
-          Thank you for being my roommate, my best friend, and my safe place for
+          Thank you for being my roommate, and my safe place for
           the past 3 years.
         </p>
       </div>

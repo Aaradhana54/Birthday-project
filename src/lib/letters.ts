@@ -55,7 +55,7 @@ export const birthdayContent = {
   title: 'Happy 20th Birthday 💖',
   paragraphs: [
     "Welcome to your twenties! A new decade of adventures, growth, and incredible moments awaits you. I am so unbelievably proud of the person you are and so excited to see the amazing things you'll do.",
-    "Thank you for being my roommate, my best friend, and my safe place for the past 3 years. My life is infinitely better with you in it.",
+    "Thank you for being my roommate, and my safe place for the past 3 years. My life is infinitely better with you in it.",
     "Here's to you, Chetna. May your 20th year be as bright, beautiful, and wonderful as you are.",
     "With all my love,"
   ],

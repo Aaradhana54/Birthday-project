@@ -30,13 +30,12 @@ export const memoriesContent: Memory[] = [
   { id: 'mem-9', type: 'image', url: '/images/mem9.jpeg', caption: 'Unforgettable moments.', imageHint: 'friends fun' },
   { id: 'mem-10', type: 'image', url: '/images/mem1.jpeg', caption: 'Forever friends.', imageHint: 'friends together' },
   { id: 'mem-11', type: 'image', url: '/images/mem12.jpeg', caption: 'Partners in crime.', imageHint: 'friends together' },
-  { id: 'mem-12', type: 'image', url: '/images/mem10.jpeg', caption: 'Another great day!', imageHint: 'friends happy' }
 ];
 
 export const meaningContent = {
   title: 'To my dearest friend,',
   paragraphs: [
-    "How do I even begin to describe what you mean to me? You're more than just a friend, more than a roommate.",
+    "How do I even begin to describe what you mean to me? You're more than just a roommate.",
     "You are my confidante, the one I turn to with both my brightest joys and my deepest worries.",
     "You're my cheerleader, always believing in me, even when I don't believe in myself.",
     "You're my safe place, a constant source of comfort and understanding in a world that can often feel chaotic.",
@@ -59,5 +58,5 @@ export const birthdayContent = {
     "Here's to you, Chetna. May your 20th year be as bright, beautiful, and wonderful as you are.",
     "With all my love,"
   ],
-  endnote: "Your friend and roommate,"
+  endnote: "Your roommate,"
 };

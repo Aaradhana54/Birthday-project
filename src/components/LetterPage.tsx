@@ -160,8 +160,8 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
         );
       });
 
-      // 3. Hold for 2 seconds
-      tl.to({}, { duration: 2 });
+      // 3. Hold for 1 second (total animation is ~2s)
+      tl.to({}, { duration: 1 });
 
       // 4. Gather photos back to center
       tl.to(animatedCards, {
@@ -226,7 +226,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
           opts={{
             loop: true,
           }}
-          className="w-full max-w-xs sm:max-w-sm mx-auto"
+          className="w-full max-w-[230px] sm:max-w-[250px] mx-auto"
         >
           <CarouselContent>
             {content.map((memory, index) => (
@@ -440,10 +440,10 @@ export default function LetterPage({
       {/* Navigation */}
       <div className="mt-12 flex justify-between items-center">
         {prevLetterSlug ? (
-          <Button asChild variant="ghost">
+          <Button asChild variant="ghost" className="text-accent hover:text-accent">
             <Link
               href={`/letters/${prevLetterSlug}`}
-              className="flex items-center gap-2 text-accent transition-colors"
+              className="flex items-center gap-2 transition-colors"
             >
               <ChevronLeft />
               Previous Letter
@@ -454,10 +454,10 @@ export default function LetterPage({
         )}
 
         {nextLetterSlug ? (
-          <Button asChild variant="ghost">
+          <Button asChild variant="ghost" className="text-accent hover:text-accent">
             <Link
               href={`/letters/${nextLetterSlug}`}
-              className="flex items-center gap-2 text-accent transition-colors"
+              className="flex items-center gap-2 transition-colors"
             >
               Next Letter
               <ChevronRight />

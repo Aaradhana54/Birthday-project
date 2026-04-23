@@ -443,7 +443,7 @@ export default function LetterPage({
           <Button asChild variant="ghost">
             <Link
               href={`/letters/${prevLetterSlug}`}
-              className="flex items-center gap-2 text-accent hover:text-accent/90 transition-colors"
+              className="flex items-center gap-2 text-accent transition-colors"
             >
               <ChevronLeft />
               Previous Letter
@@ -457,7 +457,7 @@ export default function LetterPage({
           <Button asChild variant="ghost">
             <Link
               href={`/letters/${nextLetterSlug}`}
-              className="flex items-center gap-2 text-accent hover:text-accent/90 transition-colors"
+              className="flex items-center gap-2 text-accent transition-colors"
             >
               Next Letter
               <ChevronRight />

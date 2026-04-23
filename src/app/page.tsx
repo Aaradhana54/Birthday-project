@@ -1,32 +1,104 @@
-import Header from '@/components/layout/header';
-import HeroSection from '@/components/hero-section';
-import ContentRow from '@/components/content-row';
-import BondSection from '@/components/bond-section';
-import Footer from '@/components/layout/footer';
-import Confetti from '@/components/confetti';
-import { continueWatching, topPicks, popularSeasons } from '@/lib/data';
+'use client';
+
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { Mail, Heart } from 'lucide-react';
 
 export default function Home() {
+  const router = useRouter();
+  const [isOpening, setIsOpening] = useState(false);
+  const container = React.useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.set('.letter-container', { perspective: 1000 });
+      gsap.set('.envelope', { transformStyle: 'preserve-3d' });
+      gsap.set('.envelope-back', { rotationY: -180 });
+      gsap.set(['.envelope-back', '.envelope-front', '.envelope-flap'], {
+        backfaceVisibility: 'hidden',
+      });
+      gsap.from('.page-container', { opacity: 0, duration: 1, delay: 0.5 });
+    },
+    { scope: container }
+  );
+
+  const openEnvelope = () => {
+    if (isOpening) return;
+    setIsOpening(true);
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        router.push('/letters/beginning');
+      },
+    });
+
+    tl.to('.envelope-flap', {
+      duration: 0.7,
+      rotationX: 180,
+      ease: 'power2.inOut',
+    })
+      .to(
+        '.letter',
+        {
+          duration: 0.9,
+          y: '-150%',
+          ease: 'power3.out',
+        },
+        '-=0.4'
+      )
+      .to(
+        '.envelope',
+        {
+          duration: 0.6,
+          scale: 1.2,
+          ease: 'power2.in',
+        },
+        '+=0.2'
+      )
+      .to('.envelope', {
+        duration: 0.5,
+        opacity: 0,
+        ease: 'power2.in',
+      })
+      .to(
+        '.page-container > p',
+        {
+          duration: 0.5,
+          opacity: 0,
+          ease: 'power2.in',
+        },
+        '<'
+      );
+  };
+
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <Header />
-      <main className="flex-1">
-        <Confetti />
-        <HeroSection />
-        <div className="space-y-12 md:space-y-16 lg:space-y-24 py-12 md:py-16 lg:py-24">
-          <ContentRow title="Continue Watching" episodes={continueWatching} />
-          <ContentRow title="Top Picks For You" episodes={topPicks} />
-          {popularSeasons.map((season) => (
-            <ContentRow
-              key={season.id}
-              title={`Season ${season.seasonNumber}: ${season.title}`}
-              episodes={season.episodes}
+    <main
+      ref={container}
+      className="page-container flex min-h-screen flex-col items-center justify-center bg-background p-8 overflow-hidden"
+    >
+      <div
+        className="letter-container cursor-pointer group"
+        onClick={openEnvelope}
+      >
+        <div className="envelope relative w-[22rem] h-[15rem]">
+          <div className="letter absolute w-[20rem] h-[13.5rem] bg-secondary top-1 left-[1rem] rounded-md shadow-inner transition-all duration-300 group-hover:-translate-y-8 flex items-center justify-center">
+            <Heart
+              className="text-primary/50"
+              size={64}
+              strokeWidth={1}
+              fill="currentColor"
             />
-          ))}
-          <BondSection />
+          </div>
+          <div className="envelope-flap absolute w-full h-1/2 bg-accent top-0 origin-bottom border-b border-border/50"></div>
+          <div className="envelope-front absolute w-full h-full bg-secondary top-0 rounded-lg shadow-lg"></div>
         </div>
-      </main>
-      <Footer />
-    </div>
+      </div>
+      <p className="mt-8 text-2xl text-foreground/80 font-handwriting flex items-center gap-2">
+        A few letters for you...
+        <Mail className="w-6 h-6 text-accent" />
+      </p>
+    </main>
   );
 }

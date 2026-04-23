@@ -1,18 +1,25 @@
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
-import { Toaster } from '@/components/ui/toaster';
+import { Dancing_Script, Lato } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
+import { Toaster } from '@/components/ui/toaster';
 
-const poppins = Poppins({
+const dancingScript = Dancing_Script({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-poppins',
+  display: 'swap',
+  variable: '--font-dancing-script',
+});
+
+const lato = Lato({
+  subsets: ['latin'],
+  weight: ['300', '400', '700'],
+  display: 'swap',
+  variable: '--font-lato',
 });
 
 export const metadata: Metadata = {
-  title: 'Chetna: The Series',
-  description: 'A story of friendship, memories, and unforgettable moments',
+  title: 'Letters to Chetna',
+  description: 'A few special letters for a very special person.',
 };
 
 export default function RootLayout({
@@ -21,13 +28,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className={cn('font-body antialiased', poppins.variable)}>
+    <html lang="en">
+      <body
+        className={cn(
+          'min-h-screen font-sans antialiased',
+          dancingScript.variable,
+          lato.variable
+        )}
+      >
         {children}
         <Toaster />
       </body>

@@ -1,14 +1,18 @@
-export interface Episode {
+export type Memory = {
   id: string;
-  title: string;
-  description: string;
-  duration: string;
-  imageId: string;
-}
+  imageUrl: string;
+  caption: string;
+  imageHint: string;
+};
 
-export interface Season {
+export type OpenWhenCard = {
   id: string;
-  seasonNumber: number;
+  trigger: string;
+  message: string;
+};
+
+export type Letter = {
+  slug: string;
   title: string;
-  episodes: Episode[];
-}
+  type: 'beginning' | 'memories' | 'meaning' | 'open-when' | 'birthday';
+};

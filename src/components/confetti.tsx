@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import './confetti.css';
+import './Confetti.css';
 
 const CONFETTI_COUNT = 150;
 
@@ -9,6 +9,7 @@ export default function Confetti() {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    // Only render on the client
     setIsClient(true);
   }, []);
 
@@ -19,7 +20,15 @@ export default function Confetti() {
   return (
     <div className="confetti-container" aria-hidden="true">
       {Array.from({ length: CONFETTI_COUNT }).map((_, i) => (
-        <i key={i} className="confetti-piece"></i>
+        <div
+          key={i}
+          className="confetti-piece"
+          style={{
+            left: `${Math.random() * 100}%`,
+            animationDelay: `${Math.random() * 5}s`,
+            animationDuration: `${2 + Math.random() * 3}s`,
+          }}
+        />
       ))}
     </div>
   );

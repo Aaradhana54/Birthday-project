@@ -4,73 +4,73 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
- 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
- 
-    --primary: 27 82% 60%;
-    --primary-foreground: 210 40% 98%;
- 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 84% 4.9%;
- 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
- 
-    --accent: 357 91% 47%;
-    --accent-foreground: 210 40% 98%;
- 
+    --background: 48 33% 96%; /* off-white-ish beige */
+    --foreground: 30 23% 32%; /* dark brown */
+    --card: 48 33% 96%;
+    --card-foreground: 30 23% 32%;
+    --popover: 48 33% 96%;
+    --popover-foreground: 30 23% 32%;
+    --primary: 9 100% 90%; /* blush pink */
+    --primary-foreground: 30 23% 32%;
+    --secondary: 43 33% 87%; /* beige */
+    --secondary-foreground: 30 23% 32%;
+    --muted: 43 33% 87%;
+    --muted-foreground: 30 23% 45%;
+    --accent: 30 59% 65%; /* soft brown */
+    --accent-foreground: 48 33% 96%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 27 82% 60%;
- 
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 23% 80%;
+    --input: 30 23% 85%;
+    --ring: 30 59% 65%;
     --radius: 0.5rem;
   }
- 
+
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 4%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 27 82% 60%;
-    --primary-foreground: 0 0% 10%;
-
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 64%;
-
-    --accent: 357 91% 47%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 63% 31%;
+    /* For now, dark theme will be the same as light, as per aesthetic */
+    --background: 48 33% 96%;
+    --foreground: 30 23% 32%;
+    --card: 48 33% 96%;
+    --card-foreground: 30 23% 32%;
+    --popover: 48 33% 96%;
+    --popover-foreground: 30 23% 32%;
+    --primary: 9 100% 90%;
+    --primary-foreground: 30 23% 32%;
+    --secondary: 43 33% 87%;
+    --secondary-foreground: 30 23% 32%;
+    --muted: 43 33% 87%;
+    --muted-foreground: 30 23% 45%;
+    --accent: 30 59% 65%;
+    --accent-foreground: 48 33% 96%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 27 82% 60%;
+    --border: 30 23% 80%;
+    --input: 30 23% 85%;
+    --ring: 30 59% 65%;
   }
 }
- 
+
 @layer base {
   * {
     @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
+    background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .transform-style-preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
   }
 }

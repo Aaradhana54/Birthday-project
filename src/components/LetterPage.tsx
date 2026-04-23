@@ -1,0 +1,238 @@
+'use client';
+
+import React, { useRef } from 'react';
+import Link from 'next/link';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  type Letter,
+  type Memory,
+  type OpenWhenCard,
+} from '@/lib/types';
+import Image from 'next/image';
+import { Button } from './ui/button';
+import Confetti from './Confetti';
+
+// Individual Letter Components
+
+function BeginningLetter({ content }: { content: any }) {
+  const container = useRef(null);
+  useGSAP(() => {
+    gsap.from('.letter-p', {
+      opacity: 0,
+      y: 20,
+      duration: 0.8,
+      stagger: 0.5,
+      ease: 'power3.out',
+    });
+  }, { scope: container });
+
+  return (
+    <div ref={container}>
+      <h1 className="text-5xl md:text-6xl font-handwriting text-accent mb-8">
+        {content.title}
+      </h1>
+      <div className="space-y-6 text-lg md:text-xl text-foreground/80 leading-relaxed max-w-2xl mx-auto">
+        {content.paragraphs.map((p: string, i: number) => (
+          <p key={i} className="letter-p">{p}</p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MemoriesLetter({ content }: { content: Memory[] }) {
+    const container = useRef(null);
+    useGSAP(() => {
+        gsap.from('.memory-card', {
+            opacity: 0,
+            y: 50,
+            scale: 0.9,
+            duration: 0.7,
+            stagger: 0.2,
+            ease: 'back.out(1.7)',
+        });
+    }, { scope: container });
+
+  return (
+    <div ref={container}>
+      <h1 className="text-5xl md:text-6xl font-handwriting text-accent mb-12 text-center">Our Memories</h1>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
+        {content.map((memory, index) => (
+          <div key={memory.id} className="memory-card bg-white p-2 md:p-3 rounded-md shadow-lg transform hover:scale-105 transition-transform duration-300">
+            <div className="relative aspect-[3/4] mb-2">
+                 <Image src={memory.imageUrl} alt={memory.caption} fill className="object-cover rounded-sm" data-ai-hint={memory.imageHint} />
+            </div>
+            <p className="text-center text-sm text-foreground/70 font-sans">{memory.caption}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MeaningLetter({ content }: { content: any }) {
+    const container = useRef(null);
+    useGSAP(() => {
+        gsap.from('.letter-line', {
+            opacity: 0,
+            y: 20,
+            duration: 1,
+            stagger: 0.7,
+            ease: 'expo.out',
+        });
+    }, { scope: container });
+    
+  return (
+    <div ref={container} className="text-center">
+      <h1 className="text-5xl md:text-6xl font-handwriting text-accent mb-8">
+        {content.title}
+      </h1>
+      <div className="space-y-4 text-xl md:text-2xl text-foreground/80 leading-loose max-w-3xl mx-auto">
+        {content.paragraphs.map((p: string, i: number) => (
+          <p key={i} className="letter-line">{p}</p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function OpenWhenLetter({ content }: { content: OpenWhenCard[] }) {
+    const [activeCard, setActiveCard] = React.useState<string | null>(null);
+
+    const openCard = (id: string) => {
+        if (activeCard === id) {
+            setActiveCard(null); // Close if already open
+        } else {
+            setActiveCard(id);
+        }
+    }
+
+  return (
+    <div className="text-center">
+        <h1 className="text-5xl md:text-6xl font-handwriting text-accent mb-12">Open When...</h1>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {content.map(card => (
+                <div key={card.id} className="perspective-1000">
+                    <div 
+                        className="relative w-full h-48 cursor-pointer transition-transform duration-700 transform-style-preserve-3d"
+                        style={{ transform: activeCard === card.id ? 'rotateY(180deg)' : 'none' }}
+                        onClick={() => openCard(card.id)}
+                    >
+                        {/* Front of card */}
+                        <div className="absolute w-full h-full backface-hidden bg-secondary rounded-lg shadow-lg flex items-center justify-center p-4 text-center">
+                            <h3 className="text-2xl font-handwriting text-accent-foreground">{card.trigger}</h3>
+                        </div>
+                        {/* Back of card */}
+                        <div className="absolute w-full h-full backface-hidden bg-primary rounded-lg shadow-lg flex items-center justify-center p-6 transform rotate-y-180 text-center">
+                            <p className="text-primary-foreground/80 text-lg">{card.message}</p>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+  );
+}
+
+
+function BirthdayLetter({ content }: { content: any }) {
+    const container = useRef(null);
+    useGSAP(() => {
+        gsap.from('.birthday-title', { opacity: 0, scale: 0.5, duration: 1, ease: 'elastic.out(1, 0.5)' });
+        gsap.from('.birthday-p', { opacity: 0, y: 20, stagger: 0.5, delay: 0.5, ease: 'power3.out' });
+    }, { scope: container });
+
+  return (
+    <div ref={container} className="text-center relative">
+        <Confetti />
+        <h1 className="birthday-title text-6xl md:text-8xl font-handwriting text-accent mb-8">
+            {content.title}
+        </h1>
+        <div className="space-y-6 text-lg md:text-xl text-foreground/80 leading-relaxed max-w-2xl mx-auto">
+            {content.paragraphs.map((p: string, i: number) => (
+                <p key={i} className="birthday-p">{p}</p>
+            ))}
+             <p className="birthday-p pt-8 font-handwriting text-2xl">{content.endnote}</p>
+        </div>
+    </div>
+  );
+}
+
+
+// Main Page Component
+export default function LetterPage({ letter, content, prevLetterSlug, nextLetterSlug }: {
+    letter: Letter;
+    content: any;
+    prevLetterSlug: string | null;
+    nextLetterSlug: string | null;
+}) {
+  const container = useRef(null);
+
+  useGSAP(() => {
+    gsap.from(container.current, {
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.inOut'
+    });
+  }, { scope: container });
+
+  const renderLetter = () => {
+    switch (letter.type) {
+      case 'beginning':
+        return <BeginningLetter content={content} />;
+      case 'memories':
+        return <MemoriesLetter content={content} />;
+      case 'meaning':
+        return <MeaningLetter content={content} />;
+      case 'open-when':
+        return <OpenWhenLetter content={content} />;
+      case 'birthday':
+        return <BirthdayLetter content={content} />;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div ref={container} className="w-full">
+        <div className="bg-white/50 backdrop-blur-sm shadow-2xl rounded-lg p-8 md:p-16 min-h-[70vh] relative">
+            {renderLetter()}
+        </div>
+
+        {/* Navigation */}
+        <div className="mt-12 flex justify-between items-center">
+            {prevLetterSlug ? (
+                <Button asChild variant="ghost">
+                    <Link href={`/letters/${prevLetterSlug}`} className="flex items-center gap-2 text-accent hover:text-accent/80 transition-colors">
+                        <ChevronLeft />
+                        Previous Letter
+                    </Link>
+                </Button>
+            ) : <div></div>}
+            
+            {nextLetterSlug ? (
+                 <Button asChild variant="ghost">
+                    <Link href={`/letters/${nextLetterSlug}`} className="flex items-center gap-2 text-accent hover:text-accent/80 transition-colors">
+                        Next Letter
+                        <ChevronRight />
+                    </Link>
+                 </Button>
+            ) : (
+                 <Button asChild variant="ghost" disabled>
+                    <Link href={`/`} className="flex items-center gap-2 text-accent hover:text-accent/80 transition-colors">
+                        Back to start
+                        <ChevronRight />
+                    </Link>
+                 </Button>
+            )}
+        </div>
+
+        <div className="text-center mt-12 text-muted-foreground/70">
+            <p>Happy Birthday Chetna ❤️</p>
+            <p className="text-sm">Thank you for being my roommate, my best friend, and my safe place for the past 3 years.</p>
+        </div>
+    </div>
+  );
+}

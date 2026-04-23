@@ -51,129 +51,180 @@ function BeginningLetter({ content }: { content: any }) {
 }
 
 function MemoriesLetter({ content }: { content: Memory[] }) {
-  const container = useRef(null);
+  const container = useRef<HTMLDivElement>(null);
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    // This ensures Math.random() is only called on the client
     setIsClient(true);
   }, []);
 
   useGSAP(
     () => {
-      // Don't run animation on server or before client-side hydration
-      if (!isClient) return;
+      if (!isClient || !container.current) return;
 
-      const memoryItems = gsap.utils.toArray('.memory-item-wrapper');
-      const navButtons = gsap.utils.toArray('.carousel-nav');
-      const memoriesTitle = '.memories-title';
+      const animatedCards = gsap.utils.toArray('.animated-card');
+      const animationLayer = '.animation-layer';
+      const title = '.memories-title';
+      const carouselWrapper = '.carousel-wrapper';
 
-      // Hide everything initially to prevent FOUC (Flash of Unstyled Content)
-      gsap.set(container.current, { opacity: 1, visibility: 'hidden' });
-      gsap.set(memoryItems, { visibility: 'hidden' });
-      gsap.set(navButtons, { opacity: 0 });
+      gsap.set(carouselWrapper, { visibility: 'hidden', opacity: 0 });
+      gsap.set(animatedCards, { opacity: 0 });
 
-      // Master timeline
-      const masterTl = gsap.timeline({
-        delay: 0.3,
-        onStart: () => {
-          gsap.set(container.current, { visibility: 'visible' });
+      const tl = gsap.timeline({
+        delay: 0.2,
+        onComplete: () => {
+          gsap.set(animationLayer, { display: 'none' });
+          gsap.to(carouselWrapper, {
+            visibility: 'visible',
+            opacity: 1,
+            duration: 0.5,
+          });
         },
       });
 
-      masterTl.from(memoriesTitle, {
+      // 1. Animate title
+      tl.from(title, {
         opacity: 0,
         y: -30,
         duration: 0.8,
         ease: 'power3.out',
       });
 
-      // For each item, create a fly-in animation
-      memoryItems.forEach((item, index) => {
-        // Set initial state (randomly scattered)
-        gsap.set(item, {
-          visibility: 'visible',
-          x: gsap.utils.random(
-            -window.innerWidth / 2.5,
-            window.innerWidth / 2.5
-          ),
-          y: gsap.utils.random(
-            -window.innerHeight / 2.5,
-            window.innerHeight / 2.5
-          ),
-          rotation: gsap.utils.random(-60, 60),
-          scale: 1.5,
-          opacity: 0,
+      // 2. Scatter photos from center
+      animatedCards.forEach((card) => {
+        gsap.set(card, {
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          xPercent: -50,
+          yPercent: -50,
         });
 
-        // Add to timeline
-        masterTl.to(
-          item,
+        tl.to(
+          card,
           {
-            x: 0,
-            y: 0,
-            rotation: 0,
-            scale: 1,
             opacity: 1,
+            x: () =>
+              gsap.utils.random(
+                -window.innerWidth * 0.4,
+                window.innerWidth * 0.4
+              ),
+            y: () =>
+              gsap.utils.random(
+                -window.innerHeight * 0.25,
+                window.innerHeight * 0.25
+              ),
+            rotation: () => gsap.utils.random(-30, 30),
             duration: 1,
-            ease: 'power3.out',
+            ease: 'power2.out',
           },
-          0.5 + index * 0.08 // Stagger the start time
+          0.5
         );
       });
 
-      // Fade in the navigation buttons after the items are in place
-      masterTl.to(navButtons, { opacity: 1, duration: 0.5 }, '-=0.5');
+      // 3. Hold for 2 seconds
+      tl.to({}, { duration: 2 });
+
+      // 4. Gather photos back to center
+      tl.to(animatedCards, {
+        x: 0,
+        y: 0,
+        rotation: () => gsap.utils.random(-8, 8),
+        duration: 1.2,
+        ease: 'power3.inOut',
+        stagger: 0.05,
+      });
+
+      // 5. Fade out the animated stack
+      tl.to(animatedCards, {
+        opacity: 0,
+        duration: 0.5,
+        ease: 'power2.in',
+      });
     },
     { scope: container, dependencies: [isClient] }
   );
 
   return (
-    <div ref={container}>
+    <div ref={container} className="relative min-h-[70vh]">
       <h1 className="memories-title text-5xl md:text-6xl font-handwriting text-accent mb-12 text-center">
         Our Memories
       </h1>
-      <Carousel
-        opts={{
-          loop: true,
-        }}
-        className="w-full max-w-md mx-auto"
-      >
-        <CarouselContent>
-          {content.map((memory) => (
-            <CarouselItem key={memory.id}>
-              <div className="p-1 memory-item-wrapper">
-                <div className="bg-white p-4 rounded-lg shadow-xl">
-                  <div className="relative aspect-[3/4] mb-4 rounded-md overflow-hidden">
-                    {memory.type === 'image' ? (
-                      <Image
-                        src={memory.url}
-                        alt={memory.caption}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={memory.imageHint}
-                      />
-                    ) : (
-                      <video
-                        src={memory.url}
-                        controls
-                        className="w-full h-full object-cover"
-                      >
-                        Your browser does not support the video tag.
-                      </video>
-                    )}
+
+      <div className="animation-layer absolute inset-0 flex items-center justify-center -top-16">
+        {content.map((memory) => (
+          <div
+            key={`${memory.id}-anim`}
+            className="animated-card w-[200px] sm:w-[260px] aspect-[3/4]"
+          >
+            <div className="w-full h-full bg-white p-2 sm:p-3 rounded-lg shadow-2xl">
+              {memory.type === 'image' ? (
+                <Image
+                  src={memory.url}
+                  alt={memory.caption}
+                  fill
+                  className="object-cover rounded-md"
+                  sizes="260px"
+                  data-ai-hint={memory.imageHint}
+                />
+              ) : (
+                <video
+                  src={memory.url}
+                  muted
+                  autoPlay
+                  loop
+                  playsInline
+                  className="w-full h-full object-cover rounded-md"
+                />
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="carousel-wrapper" style={{ visibility: 'hidden' }}>
+        <Carousel
+          opts={{
+            loop: true,
+          }}
+          className="w-full max-w-sm mx-auto"
+        >
+          <CarouselContent>
+            {content.map((memory) => (
+              <CarouselItem key={memory.id} className="memory-item-wrapper">
+                <div className="p-1">
+                  <div className="bg-white p-4 rounded-lg shadow-xl">
+                    <div className="relative aspect-[3/4] mb-4 rounded-md overflow-hidden">
+                      {memory.type === 'image' ? (
+                        <Image
+                          src={memory.url}
+                          alt={memory.caption}
+                          fill
+                          className="object-cover"
+                          data-ai-hint={memory.imageHint}
+                        />
+                      ) : (
+                        <video
+                          src={memory.url}
+                          controls
+                          className="w-full h-full object-cover"
+                        >
+                          Your browser does not support the video tag.
+                        </video>
+                      )}
+                    </div>
+                    <p className="text-center text-lg text-foreground/80 font-sans">
+                      {memory.caption}
+                    </p>
                   </div>
-                  <p className="text-center text-lg text-foreground/80 font-sans">
-                    {memory.caption}
-                  </p>
                 </div>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="ml-[-50px] md:ml-[-80px] carousel-nav" />
-        <CarouselNext className="mr-[-50px] md:mr-[-80px] carousel-nav" />
-      </Carousel>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="ml-[-50px] md:ml-[-80px] carousel-nav" />
+          <CarouselNext className="mr-[-50px] md:mr-[-80px] carousel-nav" />
+        </Carousel>
+      </div>
     </div>
   );
 }

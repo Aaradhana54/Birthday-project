@@ -4,49 +4,49 @@
 
 @layer base {
   :root {
-    --background: 48 33% 96%; /* off-white-ish beige */
-    --foreground: 30 23% 32%; /* dark brown */
-    --card: 48 33% 96%;
-    --card-foreground: 30 23% 32%;
-    --popover: 48 33% 96%;
-    --popover-foreground: 30 23% 32%;
-    --primary: 9 100% 90%; /* blush pink */
-    --primary-foreground: 30 23% 32%;
-    --secondary: 43 33% 87%; /* beige */
-    --secondary-foreground: 30 23% 32%;
-    --muted: 43 33% 87%;
-    --muted-foreground: 30 23% 45%;
-    --accent: 30 59% 65%; /* soft brown */
-    --accent-foreground: 48 33% 96%;
+    --background: 220 40% 98%;
+    --foreground: 224 71% 4%;
+    --card: 220 40% 98%;
+    --card-foreground: 224 71% 4%;
+    --popover: 220 40% 98%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 255 75% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 240 5% 90%;
+    --secondary-foreground: 224 71% 4%;
+    --muted: 240 5% 90%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 340 95% 65%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 30 23% 80%;
-    --input: 30 23% 85%;
-    --ring: 30 59% 65%;
+    --border: 240 6% 85%;
+    --input: 240 6% 85%;
+    --ring: 340 95% 65%;
     --radius: 0.5rem;
   }
 
   .dark {
     /* For now, dark theme will be the same as light, as per aesthetic */
-    --background: 48 33% 96%;
-    --foreground: 30 23% 32%;
-    --card: 48 33% 96%;
-    --card-foreground: 30 23% 32%;
-    --popover: 48 33% 96%;
-    --popover-foreground: 30 23% 32%;
-    --primary: 9 100% 90%;
-    --primary-foreground: 30 23% 32%;
-    --secondary: 43 33% 87%;
-    --secondary-foreground: 30 23% 32%;
-    --muted: 43 33% 87%;
-    --muted-foreground: 30 23% 45%;
-    --accent: 30 59% 65%;
-    --accent-foreground: 48 33% 96%;
+    --background: 220 40% 98%;
+    --foreground: 224 71% 4%;
+    --card: 220 40% 98%;
+    --card-foreground: 224 71% 4%;
+    --popover: 220 40% 98%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 255 75% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 240 5% 90%;
+    --secondary-foreground: 224 71% 4%;
+    --muted: 240 5% 90%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 340 95% 65%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 30 23% 80%;
-    --input: 30 23% 85%;
-    --ring: 30 59% 65%;
+    --border: 240 6% 85%;
+    --input: 240 6% 85%;
+    --ring: 340 95% 65%;
   }
 }
 
@@ -56,7 +56,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+    background-image: url('https://www.transparenttextures.com/patterns/subtle-prism.png');
   }
 }
 

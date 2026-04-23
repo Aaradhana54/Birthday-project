@@ -73,7 +73,7 @@ function MemoriesLetter({ content }: { content: Memory[] }) {
         opts={{
           loop: true,
         }}
-        className="w-full max-w-lg mx-auto"
+        className="w-full max-w-md mx-auto"
       >
         <CarouselContent>
           {content.map((memory) => (
@@ -163,13 +163,13 @@ function OpenWhenLetter({ content }: { content: OpenWhenCard[] }) {
             >
               {/* Front of card */}
               <div className="absolute w-full h-full backface-hidden bg-secondary rounded-lg shadow-lg flex items-center justify-center p-4 text-center">
-                <h3 className="text-2xl font-handwriting text-accent-foreground">
+                <h3 className="text-2xl font-handwriting text-secondary-foreground">
                   {card.trigger}
                 </h3>
               </div>
               {/* Back of card */}
               <div className="absolute w-full h-full backface-hidden bg-primary rounded-lg shadow-lg flex items-center justify-center p-6 transform rotate-y-180 text-center">
-                <p className="text-primary-foreground/80 text-lg">
+                <p className="text-primary-foreground text-lg">
                   {card.message}
                 </p>
               </div>
